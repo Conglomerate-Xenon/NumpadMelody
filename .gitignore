@@ -1,0 +1,12 @@
+.buildenv/
+__pycache__/
+*.spec
+dist/
+build/
+*.exe
+*.db
+*.tmp
+.env*
+session*.json
+player.json
+settings.json

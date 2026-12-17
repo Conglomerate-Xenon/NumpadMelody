@@ -1,0 +1,65 @@
+name: NumpadMelody Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  sql:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: ci-temporary
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f test_db.sql
+        env:
+          PGPASSWORD: ci-temporary
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python test_windows.py
+      - run: python -m venv .buildenv
+      - run: .\build.cmd
+        shell: cmd
+      - run: python smoke.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NumpadMelody-Windows
+          path: dist/NumpadMelody.exe
+          if-no-files-found: error
+  publish:
+    needs: [sql, windows]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: NumpadMelody-Windows
+          path: output
+      - name: Publish version 1.6.1 once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd output
+          sha256sum NumpadMelody.exe > SHA256.txt
+          if gh release view v1.6.1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release v1.6.1 already exists. Skipping publication."
+            exit 0
+          fi
+          gh release create v1.6.1 NumpadMelody.exe SHA256.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Numpad Melody - ranked battle 1.6.1" --notes-file ../RELEASE.md
