@@ -33,7 +33,7 @@ with tempfile.TemporaryDirectory() as temp:
     from unittest.mock import patch
     game.mode="Easy"
     game.ask=True
-    with patch("tkinter.messagebox.askyesno",return_value=False):
+    with patch.dict(game.lose.__globals__, ask_play_again=lambda *args: False):
         for use_mouse in (True,False):
             game.lose("Error")
             root.update()

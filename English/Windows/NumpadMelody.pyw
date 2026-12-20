@@ -2,7 +2,7 @@
 import ctypes
 import webbrowser
 TITLE="Numpad Melody - ranked battle"
-CHANNEL="https://t.me/+DBso6gCF85sxYjVi"
+CHANNEL="https://x.com/xenon_corp5"
 from ctypes import wintypes
 import json
 import os
@@ -172,6 +172,54 @@ class Banner:
             return
         self.win.attributes("-alpha",step/12)
         self.timer = self.root.after(850 if step==12 else 30,self.fade,step-1)
+
+
+def ask_play_again(parent, reason, mode, streak):
+    """Keep button captions in English regardless of the system locale."""
+    win = tk.Toplevel(parent)
+    win.withdraw()
+    win.title(TITLE)
+    win.transient(parent)
+    win.resizable(False, False)
+    win.configure(bg=BG)
+    result = False
+
+    def choose(value):
+        nonlocal result
+        result = value
+        win.destroy()
+
+    tk.Label(win, text=f"{reason} · {mode}", bg=BG, fg=TEXT,
+             font=("Segoe UI", 12, "bold")).pack(padx=26, pady=(18, 3))
+    tk.Label(win, text=f"Streak: {streak}", bg=BG, fg=COLORS[0],
+             font=("Segoe UI", 11)).pack()
+    tk.Label(win, text="Play again?", bg=BG, fg=TEXT,
+             font=("Segoe UI", 13, "bold")).pack(pady=(15, 10))
+    row = tk.Frame(win, bg=BG)
+    row.pack(padx=20, pady=(0, 18))
+    buttons = []
+    for label, value, bg, fg in (("Yes", True, COLORS[0], BG), ("No", False, TILE, TEXT)):
+        button = tk.Button(row, text=label, command=lambda v=value: choose(v),
+                           bg=bg, fg=fg, activebackground=COLORS[1], activeforeground=BG,
+                           font=("Segoe UI", 11, "bold"), width=9, pady=5, relief="flat",
+                           highlightbackground=BG, highlightcolor=TEXT, highlightthickness=2)
+        button.pack(side="left", padx=4)
+        button.bind("<Return>", lambda e: e.widget.invoke())
+        buttons.append(button)
+    win.protocol("WM_DELETE_WINDOW", lambda: choose(False))
+    win.bind("<Escape>", lambda e: choose(False))
+    win.update_idletasks()
+    width, height = win.winfo_reqwidth(), win.winfo_reqheight()
+    x = parent.winfo_rootx() + (parent.winfo_width() - width) // 2
+    y = parent.winfo_rooty() + (parent.winfo_height() - height) // 2
+    win.geometry(f"+{max(0, x)}+{max(0, y)}")
+    win.deiconify()
+    if not win.winfo_viewable():
+        win.wait_visibility()
+    win.grab_set()
+    buttons[0].focus_set()
+    parent.wait_window(win)
+    return result
 
 
 class Game:
@@ -372,13 +420,13 @@ class Game:
                     return
             except Exception:
                 pass
-            messagebox.showinfo("Telegram",CHANNEL,parent=w)
+            messagebox.showinfo("X · @xenon_corp5",CHANNEL,parent=w)
         w.protocol("WM_DELETE_WINDOW",close)
         w.bind("<Escape>",close)
         tk.Label(w,text=TITLE,bg=BG,fg=TEXT,font=("Segoe UI",14,"bold")).pack(pady=(15,6))
         tk.Button(w,text="Close",command=close,bg=TILE,fg=TEXT,relief="flat",
                   font=("Segoe UI",10),pady=5).pack(side="bottom",fill="x",padx=20,pady=(0,12))
-        tk.Button(w,text="Join us on Telegram  ↗",command=visit,cursor="hand2",bg=COLORS[0],
+        tk.Button(w,text="Follow @xenon_corp5 on X  ↗",command=visit,cursor="hand2",bg=COLORS[0],
                   fg=BG,font=("Segoe UI",11,"bold"),relief="flat",pady=7).pack(side="bottom",fill="x",padx=20,pady=8)
         body=tk.Frame(w,bg=BG)
         body.pack(fill="both",expand=True,padx=15)
@@ -396,7 +444,7 @@ class Game:
             ("Timed modes","You have 2 seconds per key on Easy, 1 second on Medium and 0.5 seconds on Hard. A wrong key or a timeout ends the run. If you choose No, click Play Again or press Space on the board to restart."),
             ("F3 or three quick taps on 6 · Settings","Choose a difficulty and window size. You can turn off music, streak messages and the restart prompt. Click Save to apply changes. Settings stays open. Changing difficulty resets your run."),
             ("F2 · Leaderboard","Save your name and country code. Your name, flag and scores are public when online. Compare best streaks by difficulty for this week, month, year or all time. Periods follow UTC."),
-            ("F1 · Help    /    Esc · Close","Press Esc in the main window to quit. The Telegram button opens our channel in your browser or the Telegram app.")]:
+            ("F1 · Help    /    Esc · Close","Press Esc in the main window to quit. Click the X button below to open @xenon_corp5 in your browser.")]:
             text.insert("end",heading+"\n","h")
             text.insert("end",desc+"\n")
         text.configure(state="disabled")
@@ -495,9 +543,10 @@ class Game:
         retry=True
         if self.ask:
             self.dialog=True
-            retry=messagebox.askyesno(TITLE,f"{reason} · {self.mode}\nStreak: {self.streak}\n\nPlay again?",
-                                      parent=self.root)
-            self.dialog=None
+            try:
+                retry=ask_play_again(self.root, reason, self.mode, self.streak)
+            finally:
+                self.dialog=None
             self.held.clear()
             self.root.focus_set()
         if retry:
