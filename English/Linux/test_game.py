@@ -20,7 +20,7 @@ assert bool(cfg["key"])==bool(cfg["url"])
 G=runpy.run_path("game.py")["Game"]
 g=G.__init__.__globals__
 g.update(work_area=lambda:(0,0,1366,768),num_lock=MagicMock(return_value=True),config=lambda:{},
-         tk=MagicMock(),ttk=MagicMock(),Music=MagicMock(),Banner=MagicMock(),messagebox=MagicMock())
+         tk=MagicMock(),ttk=MagicMock(),Music=MagicMock(),Banner=MagicMock(),messagebox=MagicMock(),ask_play_again=MagicMock())
 with tempfile.TemporaryDirectory() as tmp:
     scores.HOME=Path(tmp)
     g["tk"].Toplevel.side_effect=lambda *a:MagicMock(winfo_reqwidth=MagicMock(return_value=415),winfo_reqheight=MagicMock(return_value=470),winfo_screenheight=MagicMock(return_value=768))
@@ -63,7 +63,7 @@ with tempfile.TemporaryDirectory() as tmp:
         for period in range(4):
             assert game.db.local(mode,period)[0]["score"]==10
         game.ask=True
-        g["messagebox"].askyesno.return_value=False
+        g["ask_play_again"].return_value=False
         game.target=6
         press(6)
         press(6)
@@ -84,7 +84,7 @@ with tempfile.TemporaryDirectory() as tmp:
         game.play_again()
         assert not game.paused and not game.streak
         game.play_button.place_forget.assert_called()
-        g["messagebox"].askyesno.return_value=True
+        g["ask_play_again"].return_value=True
         press(0)
         assert not game.paused
     game.mode="Practice"

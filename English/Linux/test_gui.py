@@ -33,10 +33,28 @@ with tempfile.TemporaryDirectory() as temp:
         app.banner.hide()
         app.help_window()
         root.update()
+        link=next(b for b in app.dialog.winfo_children()
+                  if isinstance(b,tk.Button) and "on X" in b["text"])
+        with patch.object(game.webbrowser,"open",return_value=True) as browser:
+            link.invoke()
+            browser.assert_called_once_with("https://x.com/xenon_corp5")
         root.tk.call(app.dialog.protocol("WM_DELETE_WINDOW"))
         app.mode="Easy"
-        with patch("tkinter.messagebox.askyesno",return_value=False):
-            app.lose("Error")
+        app.ask=True
+        def respond(answer):
+            window=root.grab_current()
+            if window is None:
+                root.after(10,respond,answer)
+                return
+            buttons={b["text"]: b for row in window.winfo_children()
+                     for b in row.winfo_children() if isinstance(b,tk.Button)}
+            assert set(buttons)=={"Yes","No"}
+            buttons[answer].invoke()
+        root.after(20,respond,"Yes")
+        app.lose("Wrong key")
+        assert not app.paused
+        root.after(20,respond,"No")
+        app.lose("Time's up!")
         root.update()
         assert app.play_button.winfo_ismapped()
         app.play_button.invoke()

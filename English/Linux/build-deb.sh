@@ -7,7 +7,7 @@ base=$tmp/usr/share/numpad-melody-en
 mkdir -p "$tmp/DEBIAN" "$tmp/usr/bin" "$base"
 cat > "$tmp/DEBIAN/control" <<'CONTROL'
 Package: numpad-melody-en
-Version: 1.6.1-4.1
+Version: 1.6.1-4.2
 Architecture: all
 Section: games
 Priority: optional
@@ -26,4 +26,4 @@ printf '%s\n' '#!/bin/sh' 'exec /usr/bin/python3 -B /usr/share/numpad-melody-en/
 find "$tmp/usr" -type f -exec chmod 644 {} +
 find "$tmp/usr" -type d -exec chmod 755 {} +
 chmod 755 "$tmp" "$tmp/usr/bin/numpad-melody-en"
-dpkg-deb --root-owner-group -Zxz --build "$tmp" ../numpad-melody-en_1.6.1-4.1_all.deb
+dpkg-deb --root-owner-group -Zxz --build "$tmp" ../numpad-melody-en_1.6.1-4.2_all.deb
