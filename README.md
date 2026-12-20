@@ -5,6 +5,12 @@
 
 [Русский](#русский) · [English](#english) · [Telegram](https://t.me/+DBso6gCF85sxYjVi) · [Release 1.6.1](https://github.com/Conglomerate-Xenon/NumpadMelody/releases/tag/v1.6.1)
 
+**[Source Available · Лицензия / License](LICENSE.md)**
+
+Играй, изучай код, изменяй игру и делись копиями бесплатно в некоммерческих целях с указанием автора и сохранением лицензии. Для коммерческого использования нужен [отдельный письменный договор](https://github.com/Conglomerate-Xenon/NumpadMelody/issues/new).
+
+Play, study, modify and share the game free of charge for noncommercial purposes. Credit the author and include the license. Commercial use requires a [separate written agreement](https://github.com/Conglomerate-Xenon/NumpadMelody/issues/new).
+
 | Платформа / Platform | Русская версия | English edition |
 |---|---|---|
 | Windows x64 | [Скачать EXE](https://github.com/Conglomerate-Xenon/NumpadMelody/releases/download/v1.6.1/NumpadMelody.exe) | [Download EXE](https://github.com/Conglomerate-Xenon/NumpadMelody/releases/download/v1.6.1/NumpadMelody_EN.exe) |
