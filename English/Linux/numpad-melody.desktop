@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Numpad Melody - Ranked Battle (English)
+Comment=Play a melody and compete on the numeric keypad
+Exec=/usr/bin/numpad-melody-en
+Icon=numpad-melody-en
+Terminal=false
+Categories=Game;ArcadeGame;
+StartupWMClass=Numpadmelody
