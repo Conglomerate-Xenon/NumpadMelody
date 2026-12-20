@@ -3,7 +3,7 @@
 **9 клавиш. Одна мелодия. Общий мировой рейтинг.**  
 **9 keys. One melody. One global leaderboard.**
 
-[Русский](#русский) · [English](#english) · [Telegram](https://t.me/+DBso6gCF85sxYjVi) · [X.com](https://x.com/xenon_corp5) · [Release 1.6.1](https://github.com/Conglomerate-Xenon/NumpadMelody/releases/tag/v1.6.1)
+[Русский](#русский) · [English](#english) · [X (EN)](https://x.com/xenon_corp5) · [Telegram (RU)](https://t.me/+DBso6gCF85sxYjVi) · [Release 1.6.1](https://github.com/Conglomerate-Xenon/NumpadMelody/releases/tag/v1.6.1)
 
 **[Source Available · Лицензия / License](LICENSE.md)**
 
@@ -13,9 +13,9 @@ Play, study, modify and share the game free of charge for noncommercial purposes
 
 | Платформа / Platform | Русская версия | English edition |
 |---|---|---|
-| Windows x64 | [Скачать EXE](https://github.com/Conglomerate-Xenon/NumpadMelody/releases/download/v1.6.1/NumpadMelody.exe) | [Download EXE](https://github.com/Conglomerate-Xenon/NumpadMelody/releases/download/v1.6.1/NumpadMelody_EN.exe) |
-| Linux Mint, Ubuntu, Debian | [Скачать DEB](https://github.com/Conglomerate-Xenon/NumpadMelody/releases/download/v1.6.1/numpad-melody_1.6.1-4_all.deb) | [Download DEB](https://github.com/Conglomerate-Xenon/NumpadMelody/releases/download/v1.6.1/numpad-melody-en_1.6.1-4.1_all.deb) |
-| Linux Portable | [Скачать TAR.GZ](https://github.com/Conglomerate-Xenon/NumpadMelody/releases/download/v1.6.1/NumpadMelody_Linux_1.6.1-4.tar.gz) | [Download TAR.GZ](https://github.com/Conglomerate-Xenon/NumpadMelody/releases/download/v1.6.1/NumpadMelody_Linux_EN.tar.gz) |
+| Windows x64 | [Скачать EXE](https://github.com/Conglomerate-Xenon/NumpadMelody/releases/download/v1.6.1/NumpadMelody.exe) | [Download EXE](https://github.com/Conglomerate-Xenon/NumpadMelody/releases/download/v1.6.1/NumpadMelody_EN_fix2.exe) |
+| Linux Mint, Ubuntu, Debian | [Скачать DEB](https://github.com/Conglomerate-Xenon/NumpadMelody/releases/download/v1.6.1/numpad-melody_1.6.1-4_all.deb) | [Download DEB](https://github.com/Conglomerate-Xenon/NumpadMelody/releases/download/v1.6.1/numpad-melody-en_1.6.1-4.2_all.deb) |
+| Linux Portable | [Скачать TAR.GZ](https://github.com/Conglomerate-Xenon/NumpadMelody/releases/download/v1.6.1/NumpadMelody_Linux_1.6.1-4.tar.gz) | [Download TAR.GZ](https://github.com/Conglomerate-Xenon/NumpadMelody/releases/download/v1.6.1/NumpadMelody_Linux_EN_fix2.tar.gz) |
 
 ## Русский
 
