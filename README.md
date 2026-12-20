@@ -3,7 +3,7 @@
 **9 клавиш. Одна мелодия. Общий мировой рейтинг.**  
 **9 keys. One melody. One global leaderboard.**
 
-[Русский](#русский) · [English](#english) · [Telegram](https://t.me/+DBso6gCF85sxYjVi) · [Release 1.6.1](https://github.com/Conglomerate-Xenon/NumpadMelody/releases/tag/v1.6.1)
+[Русский](#русский) · [English](#english) · [Telegram](https://t.me/+DBso6gCF85sxYjVi) · [X.com](https://x.com/xenon_corp5) · [Release 1.6.1](https://github.com/Conglomerate-Xenon/NumpadMelody/releases/tag/v1.6.1)
 
 **[Source Available · Лицензия / License](LICENSE.md)**
 
